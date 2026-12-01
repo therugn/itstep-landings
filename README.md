@@ -17,6 +17,8 @@
 | `sites/astana/ai-course` | https://astana.it-step.kz/ai-course |
 | `sites/tashkent/ai-course` | https://tashkent.stepacademy.uz/ai-course |
 | `sites/tashkent/data-analytics` | https://tashkent.stepacademy.uz/data-analytics/ |
+| `sites/tashkent/trial-lessons` | https://tashkent.stepacademy.uz/trial-lessons/ |
+| `sites/samarkand/trial-lessons` | https://samarkand.stepacademy.uz/trial-lessons/ |
 | `sites/astana/mka` | https://astana.it-step.kz/mka |
 | `sites/almaty/rpo-ai` | https://almaty.it-step.kz/rpo-ai |
 | `sites/almaty/mka` | https://almaty.it-step.kz/mka |
@@ -96,3 +98,7 @@
 ## Data Analytics (Ташкент)
 
 `sites/tashkent/data-analytics/` — макет Ринаты (27.11.2026): одна форма заявки на курс. `form.js` отправляет заявку в приёмщик через `lead.js` (product: «Data Analytics», маска `phone.js`, проверка `validateLead`), после подтверждения — «Спасибо» с Lead в пикселе Узбекистана. Бренд IT STEP Academy, логотипы IT STEP и IT Park, кнопка Telegram `@itstep_tg_manager`.
+
+## Бесплатный пробный урок (Ташкент, Самарканд)
+
+`sites/{tashkent,samarkand}/trial-lessons/` — макет Ринаты (01.12.2026, PR #69): запись ребёнка 7–14 лет на бесплатный пробный урок МКА. Форма первого экрана (и вторая, в скрытом пока блоке «Готовы записаться на урок?») отправляет заявку в приёмщик через `form.js` → `lead.js` (product: «Пробный урок МКА», маска `phone.js`, проверка `validateLead`); филиал CRM приёмщик берёт из домена страницы. После подтверждения — «Спасибо» с Lead в пикселе (Ташкент — пиксель Узбекистана, Самарканд — свой). `main.js` — только ссылка «Отправить заявку» с метками рекламы и карусели. Ташкент — кнопка Telegram `@itstep_tg_manager`; Самарканд — без кнопки мессенджера, контакты, договор и политика конфиденциальности — samarkand.itstep.org. Самарканд собран из Ташкента заменой контактов: правка текста — в обеих копиях.
