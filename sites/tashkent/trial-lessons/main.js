@@ -1,7 +1,4 @@
-document.querySelectorAll('.request-form').forEach((form) => {
-  form.addEventListener('submit', (event) => event.preventDefault());
-});
-
+// Формы заявки — form.js (приёмщик заявок → CRM филиала), здесь только ссылка «Отправить заявку» и карусели.
 const applicationLink = document.querySelector('a[href="#hero-application-form"]');
 applicationLink.href = new URL(applicationLink.hash, window.location.href).href;
 

@@ -516,3 +516,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   }
   .lesson-3d .lesson-visual { width: min(84%, 205px); }
 }
+
+/* Заявка: статус под кнопкой; плавающая кнопка Telegram — как на других лендингах Ташкента */
+.form-status { color: #e9e9e9; font-size: .875rem; line-height: 1.4; }
+.form-status:empty { display: none; }
+.request-form .button[disabled] { opacity: .6; cursor: progress; }
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px -10px #00000073;transition:transform .2s}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float .wa-icon{width:30px;height:30px;fill:currentColor}
+@media(min-width:900px){.wa-float{right:24px;bottom:24px}}
+.tg-float{background:#229ed9}
+svg[hidden]{display:none}   /* спрайт иконки: иначе пустые 150 px сверху на телефоне */

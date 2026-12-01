@@ -5,13 +5,36 @@
   <base href="/trial-lessons/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <!-- Тег Google: конверсии Google Ads, ID общий для всех лендингов (см. README) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18503263063"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18503263063');</script>
+ <!-- Meta Pixel Code -->
+ <script>
+ !function(f,b,e,v,n,t,s)
+ {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+ n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+ if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+ n.queue=[];t=b.createElement(e);t.async=!0;
+ t.src=v;s=b.getElementsByTagName(e)[0];
+ s.parentNode.insertBefore(t,s)}(window, document,'script',
+ 'https://connect.facebook.net/en_US/fbevents.js');
+ fbq('init', '1115445171398466');
+ fbq('track', 'PageView');
+ </script>
+ <noscript><img height="1" width="1" style="display:none"
+ src="https://www.facebook.com/tr?id=1115445171398466&ev=PageView&noscript=1"
+ /></noscript>
+ <!-- End Meta Pixel Code -->
   <title>Бесплатный пробный урок в Ташкенте — IT STEP</title>
   <meta name="description" content="Бесплатные пробные IT-уроки Малой Компьютерной Академии IT STEP в Ташкенте.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=21">
-  <script src="main.js?v=19" defer></script>
+  <link rel="stylesheet" href="styles.css?v=22">
+  <script src="main.js?v=20" defer></script>
+  <script type="module" src="form.js"></script>
+  <script type="module" src="telegram.js"></script>
 </head>
 <body>
+  <svg hidden aria-hidden="true"><symbol id="tg-icon" viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></symbol></svg>
   <header class="wrap header">
     <div class="logos">
       <img src="assets/it-step.svg" width="201" height="243" alt="IT STEP">
@@ -31,17 +54,19 @@
         <form class="request-form dark-panel hero-form" id="hero-application-form" aria-labelledby="hero-title">
           <div class="form-field">
             <label for="hero-name">Ваше имя <span aria-hidden="true">*</span></label>
-            <input type="text" id="hero-name" name="name" placeholder="Как к вам обращаться?" autocomplete="name" required>
+            <input type="text" id="hero-name" name="name" placeholder="Как к вам обращаться?" autocomplete="name" maxlength="100" required>
           </div>
           <div class="form-field">
             <label for="hero-phone">Номер телефона <span aria-hidden="true">*</span></label>
-            <input type="tel" id="hero-phone" name="phone" placeholder="+998 (__) ___-__-__" autocomplete="tel" pattern="\s*(?:\+?998[\s\-]*)?(?:\([0-9]{2}\)|[0-9]{2})(?:[\s\-]*[0-9]){7}\s*" title="Укажите девять цифр номера, можно с кодом +998" required>
+            <input type="tel" id="hero-phone" name="phone" placeholder="+998 (__) ___-__-__" autocomplete="tel" inputmode="tel" maxlength="32" required>
           </div>
           <div class="consent">
-            <input type="checkbox" id="hero-consent" checked required>
-            <div><label for="hero-consent">Согласен(на) на обработку персональных данных согласно </label><a href="https://fsx1.itstep.org/api/v1/files/sbPGyrehc-NmGRUY8ThNq9h_ZVgFKuKX?inline=true">политике конфиденциальности</a>.</div>
+            <input type="checkbox" id="hero-consent" name="consent" checked required>
+            <div><label for="hero-consent">Согласен(на) на обработку персональных данных согласно </label><a href="https://fsx1.itstep.org/api/v1/files/sbPGyrehc-NmGRUY8ThNq9h_ZVgFKuKX?inline=true" target="_blank" rel="noopener">политике конфиденциальности</a>.</div>
           </div>
-          <button class="button" type="submit">Отправить заявку</button>
+          <button class="button" type="submit" disabled>Отправить заявку</button>
+          <p class="form-status" role="status"></p>
+          <noscript><p class="form-status">Для отправки заявки включите JavaScript.</p></noscript>
         </form>
       </div>
       <div class="hero-visual" aria-hidden="true">
@@ -133,17 +158,19 @@
       <form class="request-form" id="application-form" aria-labelledby="application-title">
         <div class="form-field">
           <label for="application-name">Ваше имя <span aria-hidden="true">*</span></label>
-          <input type="text" id="application-name" name="name" placeholder="Как к вам обращаться?" autocomplete="name" required>
+          <input type="text" id="application-name" name="name" placeholder="Как к вам обращаться?" autocomplete="name" maxlength="100" required>
         </div>
         <div class="form-field">
           <label for="application-phone">Номер телефона <span aria-hidden="true">*</span></label>
-          <input type="tel" id="application-phone" name="phone" placeholder="+998 (__) ___-__-__" autocomplete="tel" pattern="\s*(?:\+?998[\s\-]*)?(?:\([0-9]{2}\)|[0-9]{2})(?:[\s\-]*[0-9]){7}\s*" title="Укажите девять цифр номера, можно с кодом +998" required>
+          <input type="tel" id="application-phone" name="phone" placeholder="+998 (__) ___-__-__" autocomplete="tel" inputmode="tel" maxlength="32" required>
         </div>
         <div class="consent">
-          <input type="checkbox" id="consent" checked required>
-          <div><label for="consent">Согласен(на) на обработку персональных данных согласно </label><a href="https://fsx1.itstep.org/api/v1/files/sbPGyrehc-NmGRUY8ThNq9h_ZVgFKuKX?inline=true">политике конфиденциальности</a>.</div>
+          <input type="checkbox" id="consent" name="consent" checked required>
+          <div><label for="consent">Согласен(на) на обработку персональных данных согласно </label><a href="https://fsx1.itstep.org/api/v1/files/sbPGyrehc-NmGRUY8ThNq9h_ZVgFKuKX?inline=true" target="_blank" rel="noopener">политике конфиденциальности</a>.</div>
         </div>
-        <button class="button" type="submit">Отправить заявку</button>
+        <button class="button" type="submit" disabled>Отправить заявку</button>
+          <p class="form-status" role="status"></p>
+          <noscript><p class="form-status">Для отправки заявки включите JavaScript.</p></noscript>
       </form>
     </section>
 
@@ -201,6 +228,8 @@
     </section>
   </main>
 
+  <a class="wa-float tg-float" data-telegram href="https://t.me/itstep_tg_manager" aria-label="Написать в Telegram"><svg class="wa-icon" aria-hidden="true"><use href="#tg-icon"/></svg></a>
+
   <footer class="footer">
     <div class="wrap footer-layout">
       <section class="contacts" aria-labelledby="contacts-title">
@@ -236,5 +265,6 @@
       </div>
     </div>
   </footer>
+  <script type="module" src="phone.js"></script>
 </body>
 </html>
