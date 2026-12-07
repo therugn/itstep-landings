@@ -1,7 +1,7 @@
 /** Приёмщик заявок (репозиторий itstep-leads): CRM + журнал + Telegram. Пустая строка = демо-режим формы. */
 export const LEAD_ENDPOINT = 'https://api.it-step.kz/lead';
 export const PRODUCT = 'МКА';
-const TRACKING = /^(utm_[a-z_]+|gclid|yclid|fbclid)$/;
+const TRACKING = /^(utm_[a-z_]+|gclid|yclid|fbclid|ttclid)$/;
 
 /** Тело запроса приёмщику: поля формы + метки рекламы из адреса страницы. */
 export function buildPayload(data, loc = globalThis.location, doc = globalThis.document) {
