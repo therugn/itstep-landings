@@ -23,6 +23,7 @@
 | `sites/almaty/rpo-ai` | https://almaty.it-step.kz/rpo-ai |
 | `sites/almaty/mka` | https://almaty.it-step.kz/mka |
 | `sites/shymkent/mka` | https://shymkent.it-step.kz/mka |
+| `sites/uralsk/mka` | https://uralsk.it-step.kz/mka |
 | `sites/shymkent/rpo-ai` | https://shymkent.it-step.kz/rpo-ai |
 | `sites/shymkent/design-ai` | https://shymkent.it-step.kz/design-ai |
 | `sites/karaganda/mka` | https://karaganda.it-step.kz/mka |
