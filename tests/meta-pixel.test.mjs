@@ -49,7 +49,7 @@ test('«Спасибо»: fbq(\'track\', \'Lead\') в коде пикселя р
   const thanks = readFileSync(`${dir}/spasibo/index.html`, 'utf8').replace(/\r\n/g, '\n');   // CRLF после checkout на Windows
   const head = thanks.slice(0, thanks.indexOf('</head>'));
   assert.ok(head.includes("fbq('track', 'PageView');\nfbq('track', 'Lead');"), `${dir}/spasibo: нет fbq('track', 'Lead') после PageView`);
-  assert.equal((thanks.match(/'Lead'/g) || []).length, 1, `${dir}/spasibo: Lead должен быть ровно один`);
+  assert.equal((thanks.match(/fbq\('track', 'Lead'/g) || []).length, 1, `${dir}/spasibo: Lead Meta должен быть ровно один`);   // ttq.track('Lead') пикселя TikTok — свой тест
   assert.ok(head.includes(`tr?id=${id}&ev=Lead&noscript=1`), `${dir}/spasibo: нет noscript для Lead`);
   assert.ok(!readFileSync(`${dir}/index.html`, 'utf8').includes("'Lead'"), `${dir}: Lead на странице продукта`);
  }
