@@ -19,6 +19,7 @@
 | `sites/tashkent/data-analytics` | https://tashkent.stepacademy.uz/data-analytics/ |
 | `sites/tashkent/trial-lessons` | https://tashkent.stepacademy.uz/trial-lessons/ |
 | `sites/samarkand/trial-lessons` | https://samarkand.stepacademy.uz/trial-lessons/ |
+| `sites/tashkent/igra-za-chas` | https://tashkent.stepacademy.uz/igra-za-chas/ |
 | `sites/astana/mka` | https://astana.it-step.kz/mka |
 | `sites/almaty/rpo-ai` | https://almaty.it-step.kz/rpo-ai |
 | `sites/almaty/mka` | https://almaty.it-step.kz/mka |
@@ -108,3 +109,8 @@
 ## Бесплатный пробный урок (Ташкент, Самарканд)
 
 `sites/{tashkent,samarkand}/trial-lessons/` — макет Ринаты (01.12.2026, PR #69): запись ребёнка 7–14 лет на бесплатный пробный урок МКА. Форма первого экрана (и вторая, в скрытом пока блоке «Готовы записаться на урок?») отправляет заявку в приёмщик через `form.js` → `lead.js` (product: «Пробный урок МКА», маска `phone.js`, проверка `validateLead`); филиал CRM приёмщик берёт из домена страницы. После подтверждения — «Спасибо» с Lead в пикселе (Ташкент — пиксель Узбекистана, Самарканд — свой). `main.js` — только ссылка «Отправить заявку» с метками рекламы и карусели. Ташкент — кнопка Telegram `@itstep_tg_manager`; Самарканд — без кнопки мессенджера, контакты, договор и политика конфиденциальности — samarkand.itstep.org. Самарканд собран из Ташкента заменой контактов: правка текста — в обеих копиях.
+
+## «Игра за час» (Ташкент, 9 января 2027)
+
+`sites/tashkent/igra-za-chas/` — макет Ринаты (21.12.2026): запись ребёнка 7–14 лет на детский мастер-класс МКА «Игра за час» 09.01.2027 (дизайн, программирование и ИИ; в плане филиала — «Моя первая игра за час»). Собран из `trial-lessons` Ташкента: новый первый экран (заголовок с городом, плашки возраста и даты, иллюстрация `hero-illustration.webp`) и фиолетово-оранжевая палитра, остальные блоки и подключение — как у пробного урока. Форма → `form.js` → `lead.js` (product: «МКА «Игра за час» 9 января», маска `phone.js`, проверка `validateLead`), «Спасибо» с Lead в пикселе Узбекистана, кнопка Telegram `@itstep_tg_manager`. Страница разовая: после 9 января — снять рекламу и оставить или убрать папку.
+
