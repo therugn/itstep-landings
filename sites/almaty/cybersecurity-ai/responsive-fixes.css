@@ -23,3 +23,5 @@ summary>span:first-child,summary>.module-number+span{min-width:0;overflow-wrap:a
  .trial .ai-badge{white-space:nowrap}
 }
 @media(max-width:360px){.header .brands{gap:18px}.header .step-logo{width:38px;height:41px}.header .hub-logo{width:130px}}
+/* Город в заголовке: на одной строке с AI, на узком экране мельче. */
+.hero .title-end{flex-wrap:wrap}.hero .hero-city{white-space:nowrap;font-size:.78em}
