@@ -8,7 +8,7 @@ const modules = [
 ];
 const faq = [
 ['Как понять, подходит ли мне профессия киберспециалиста?','Запишитесь на консультацию и предложим вам пробный урок, после которого вы четко поймете, подходит ли вам эта сфера.'],
-['Какой документ/сертификат я получу после окончания Академии?','Диплом Академии ШАГ на двух языках: русском и английском, а также вы получите сертификаты от Cisco и AWS в случае сдачи на сертификацию.'],
+['Какой документ/сертификат я получу после окончания Академии?','Диплом IT STEP Academy на двух языках: русском и английском, а также вы получите сертификаты от Cisco и AWS в случае сдачи на сертификацию.'],
 ['Хватит ли полученных знаний для дальнейшего трудоустройства?','Во время курса мы разбираем практические кейсы и формируем портфолио, ориентированное на работодателей, а также готовим вас к предстоящему собеседованию.'],
 ['Можно ли совмещать обучение с текущей работой или обучением в ВУЗе?','Наши курсы имеют гибкий формат, что позволяет совмещать их с вашим привычным графиком. Вы можете учиться офлайн, выбирая удобное для себя время и темп усвоения материала.'],
 ['Как оплатить курс?','Оплата проводится после заключения договора']
@@ -30,7 +30,7 @@ renderAccordion('questions', faq, false);
 const technologies = [
   ['VLAN', 'network-color'], ['Linux', 'linux-color'], ['Kali Linux', 'kalilinux-color'],
   ['Wireshark', 'wireshark-color'], ['SQL', 'database-color'],
-  ['Nmap', 'https://nmap.org/images/nmap-logo-256x256.png'],
+  ['Nmap', 'nmap.png'],
   ['Metasploit', 'metasploit-color'], ['VPN', 'shield-check-color'], ['DNS', 'globe-color'],
   ['DHCP', 'server-color'], ['Burp Suite', 'burpsuite-color'], ['SIEM', 'shield-check-color'],
   ['ChatGPT', 'openai-color'], ['Claude', 'claude-color'], ['AWS', 'aws-color'], ['Bash', 'gnubash-color'],
@@ -41,7 +41,7 @@ technologies.forEach(([text, icon]) => {
   const tag = document.createElement('div');
   tag.className = 'technology-tag';
   const logo = document.createElement('img');
-  logo.src = icon.startsWith('https:') ? icon : `assets/logos/${icon}.svg`;
+  logo.src = `assets/logos/${icon.includes('.') ? icon : icon + '.svg'}`;
   logo.alt = '';
   logo.width = 26;
   logo.height = 26;
@@ -50,27 +50,4 @@ technologies.forEach(([text, icon]) => {
   label.textContent = text;
   tag.append(logo, label);
   document.getElementById('technologies').append(tag);
-});
-document.querySelectorAll('input[type="tel"]').forEach(input => {
-  input.addEventListener('input', event => {
-    if (event.inputType === 'deleteContentBackward' || event.inputType === 'deleteContentForward') return;
-    let digits = input.value.replace(/\D/g,'');
-    if (digits.startsWith('998')) digits = digits.slice(3);
-    digits = digits.slice(0,9);
-    if (!digits) {input.value='';return;}
-    let value='+998 ('+digits.slice(0,2);
-    if (digits.length>=2) value+=') ';
-    if (digits.length>2) value+=digits.slice(2,5);
-    if (digits.length>5) value+='-'+digits.slice(5,7);
-    if (digits.length>7) value+='-'+digits.slice(7,9);
-    input.value=value;
-  });
-});
-document.querySelectorAll('.lead-form').forEach(form => {
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const status=form.querySelector('.form-status');
-    status.textContent='Отправка заявок пока не подключена.';
-    status.hidden=false;
-  });
 });

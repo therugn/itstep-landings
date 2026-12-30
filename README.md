@@ -20,6 +20,9 @@
 | `sites/tashkent/trial-lessons` | https://tashkent.stepacademy.uz/trial-lessons/ |
 | `sites/samarkand/trial-lessons` | https://samarkand.stepacademy.uz/trial-lessons/ |
 | `sites/tashkent/igra-za-chas` | https://tashkent.stepacademy.uz/igra-za-chas/ |
+| `sites/almaty/cybersecurity-ai` | https://almaty.it-step.kz/cybersecurity-ai/ |
+| `sites/tashkent/cybersecurity-ai` | https://tashkent.stepacademy.uz/cybersecurity-ai/ |
+| `sites/samarkand/cybersecurity-ai` | https://samarkand.stepacademy.uz/cybersecurity-ai/ |
 | `sites/astana/mka` | https://astana.it-step.kz/mka |
 | `sites/almaty/rpo-ai` | https://almaty.it-step.kz/rpo-ai |
 | `sites/almaty/mka` | https://almaty.it-step.kz/mka |
@@ -114,8 +117,6 @@
 
 `sites/tashkent/igra-za-chas/` — макет Ринаты (21.12.2026): запись ребёнка 7–14 лет на детский мастер-класс МКА «Игра за час» 09.01.2027 (дизайн, программирование и ИИ; в плане филиала — «Моя первая игра за час»). Собран из `trial-lessons` Ташкента: новый первый экран (заголовок с городом, плашки возраста и даты, иллюстрация `hero-illustration.webp`) и фиолетово-оранжевая палитра, остальные блоки и подключение — как у пробного урока. Форма → `form.js` → `lead.js` (product: «МКА «Игра за час» 9 января», маска `phone.js`, проверка `validateLead`), «Спасибо» с Lead в пикселе Узбекистана, кнопка Telegram `@itstep_tg_manager`. Страница разовая: после 9 января — снять рекламу и оставить или убрать папку.
 
-## Кибербезопасность + AI — макеты для интеграции
+## Кибербезопасность + AI (Алматы, Ташкент, Самарканд)
 
-`sites/almaty/cybersecurity-ai/`, `sites/tashkent/cybersecurity-ai/`, `sites/samarkand/cybersecurity-ai/` — три отдельные версии утверждённого лендинга. У каждой собственные контакты и программа PDF; на узбекских страницах IT STEP / IT Park и Telegram (белая ссылка, зелёная иконка). Изображения WebP до 300 КБ, настроены base и noindex.
-
-Это перенос вёрстки: пользователь явно оставил CRM за рамками задачи. Формы пока демонстрационные, страницы «Спасибо» и аналитика не подключены; юридические ссылки Узбекистана ожидают проверки. Общий набор проверок: 94/99 пройдено; пять проверок Meta/TikTok не проходят из-за отсутствующей интеграции и страниц «Спасибо». Существующие проверки не изменялись. Перед рекламным запуском требуется отдельная интеграция.
+`sites/{almaty,tashkent,samarkand}/cybersecurity-ai/` — макет Ринаты (30.12.2026). Две формы записи на пробный урок отправляют заявку в приёмщик через `form.js` → `lead.js` (product: «Кибербезопасность + AI», маска `phone.js`, проверка `validateLead`, поле-ловушка), после подтверждения — «Спасибо» с Lead в пикселе (Алматы — Meta и TikTok Казахстана, Ташкент — Meta Узбекистана, Самарканд — свой). `app.js` — только аккордеоны и список технологий. Алматы — «Академия ШАГ», кнопка WhatsApp 77059921014; Ташкент — IT STEP Academy, кнопка Telegram `@itstep_tg_manager`; Самарканд — IT STEP Academy, без кнопки мессенджера. Правка текста — во всех трёх копиях.

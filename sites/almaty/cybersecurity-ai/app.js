@@ -30,7 +30,7 @@ renderAccordion('questions', faq, false);
 const technologies = [
   ['VLAN', 'network-color'], ['Linux', 'linux-color'], ['Kali Linux', 'kalilinux-color'],
   ['Wireshark', 'wireshark-color'], ['SQL', 'database-color'],
-  ['Nmap', 'https://nmap.org/images/nmap-logo-256x256.png'],
+  ['Nmap', 'nmap.png'],
   ['Metasploit', 'metasploit-color'], ['VPN', 'shield-check-color'], ['DNS', 'globe-color'],
   ['DHCP', 'server-color'], ['Burp Suite', 'burpsuite-color'], ['SIEM', 'shield-check-color'],
   ['ChatGPT', 'openai-color'], ['Claude', 'claude-color'], ['AWS', 'aws-color'], ['Bash', 'gnubash-color'],
@@ -41,7 +41,7 @@ technologies.forEach(([text, icon]) => {
   const tag = document.createElement('div');
   tag.className = 'technology-tag';
   const logo = document.createElement('img');
-  logo.src = icon.startsWith('https:') ? icon : `assets/logos/${icon}.svg`;
+  logo.src = `assets/logos/${icon.includes('.') ? icon : icon + '.svg'}`;
   logo.alt = '';
   logo.width = 26;
   logo.height = 26;
@@ -50,27 +50,4 @@ technologies.forEach(([text, icon]) => {
   label.textContent = text;
   tag.append(logo, label);
   document.getElementById('technologies').append(tag);
-});
-document.querySelectorAll('input[type="tel"]').forEach(input => {
-  input.addEventListener('input', event => {
-    if (event.inputType === 'deleteContentBackward' || event.inputType === 'deleteContentForward') return;
-    let digits = input.value.replace(/\D/g,'');
-    if (digits.startsWith('7') || digits.startsWith('8')) digits = digits.slice(1);
-    digits = digits.slice(0,10);
-    if (!digits) {input.value='';return;}
-    let value='+7 ('+digits.slice(0,3);
-    if (digits.length>=3) value+=') ';
-    if (digits.length>3) value+=digits.slice(3,6);
-    if (digits.length>6) value+='-'+digits.slice(6,8);
-    if (digits.length>8) value+='-'+digits.slice(8,10);
-    input.value=value;
-  });
-});
-document.querySelectorAll('.lead-form').forEach(form => {
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const status=form.querySelector('.form-status');
-    status.textContent='Отправка заявок пока не подключена.';
-    status.hidden=false;
-  });
 });
