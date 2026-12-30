@@ -1,0 +1,25 @@
+/* Prevent intrinsic grid/flex widths and Safari text inflation from widening the page. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.header.wrap,main.wrap,.footer-inner{width:100%}
+.hero,.hero-panel,.hero-copy,.hero-facts,.hero-facts>div,.form-fields,.form-fields>label,.lead-card,.lead-form,.consent,.consent>span,.section,.program-layout,.program-layout>*,.resume-heading>*,.trial-content,.contacts-card>*,.footer-links{min-width:0}
+.hero-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.form-fields input{min-width:0;max-width:100%}
+summary>span:first-child,summary>.module-number+span{min-width:0;overflow-wrap:anywhere}
+.hero-facts strong,.hero-facts span,.resume-heading h3,.technology-tag span,.contact-email,.footer-links a{overflow-wrap:anywhere}
+@media(max-width:1000px){.hero-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ .hero h1{font-size:calc((100vw - 120px)*.092);font-size:9.2cqw}
+ .hero .course-name{white-space:nowrap}
+ .hero-panel{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:650px){
+ .hero h1{font-size:calc((100vw - 76px)*.092);font-size:9.2cqw}
+ .program-layout,.trial{grid-template-columns:minmax(0,1fr)}
+ .form-fields,.trial-registration .form-fields{grid-template-columns:minmax(0,1fr)}
+ .carousel-viewport{width:100%;min-width:0;contain:inline-size}
+ .mobile-carousel,.carousel-track{min-width:0;max-width:100%}
+ .consent input{flex-shrink:0}
+ .section h2,.lead-card h2,.learning-card-copy h3,.audience-copy h3,.benefit-card h3,.resume-heading h3{overflow-wrap:anywhere}
+ .trial .ai-badge{white-space:nowrap}
+}
+@media(max-width:360px){.header .brands{gap:18px}.header .step-logo{width:38px;height:41px}.header .hub-logo{width:130px}}
