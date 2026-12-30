@@ -1,0 +1,59 @@
+.hero-panel{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:40px;padding:38px;background:var(--ink);color:white;border-radius:27px;overflow:hidden}
+.hero-copy{min-width:0}
+.hero-image-space{min-width:0;align-self:stretch}
+.hero h1{font-size:clamp(58px,5.4vw,74px);line-height:1.02;letter-spacing:-.04em;overflow-wrap:normal;color:white}
+.hero .course-name{display:block}
+.hero .title-end{font-size:1em;line-height:1;display:flex;align-items:center;gap:.15em;margin-top:.12em;letter-spacing:-.04em}
+.hero .ai-badge{font-size:.8em;line-height:.9;gap:.12em;padding:.1em .23em .12em .16em;border-radius:.28em}
+.hero .ai-badge img{width:.64em;height:.64em}
+.hero-copy>.lead-card{margin-top:28px;background:#2b2b2f;color:white;padding:26px;border-radius:19px}
+.hero-copy>.lead-card h2{font-size:27px;line-height:1.13}
+.hero-copy>.lead-card>p{color:#c1c1c8;font-size:16px;line-height:1.45}
+.hero-copy .form-fields{grid-template-columns:1fr;gap:17px}
+.hero-copy .form-fields label{font-size:14px}
+.hero-copy input:not([type=checkbox]){background:#3a3a40;color:white}
+.hero-copy input::placeholder{color:#bcbcc4}
+.hero-copy .consent{color:#a3a3ad}
+.lead-form>.button{margin-top:17px;width:100%}
+.hero-copy .form-status{color:#c1c1c8}
+.alternative-stats{margin-top:0;margin-bottom:20px}
+.trial-registration .lead-card{background:var(--ink);color:white}
+.trial-registration .lead-card>p{color:#bdbdc5}
+.trial-registration .form-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.trial-registration input:not([type=checkbox]){background:#333338;color:white}
+.trial-registration input::placeholder{color:#b6b6c0}
+.trial-registration .consent{color:#a2a2ad}
+.trial-registration .lead-form>.button{color:var(--ink);background:var(--lime)}
+.trial-registration .lead-form>.button:hover{background:#a2eb38}
+.trial-registration .form-status{color:#bdbdc5}
+.certificate:first-child img{filter:none}
+.mobile-carousel .learning-grid>.card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.learning-photo{display:block;position:relative;aspect-ratio:4/3;flex:none;width:100%;overflow:hidden;background:#dcdce1}
+.learning-photo>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.learning-card-copy{padding:29px 27px;flex:1}
+.learning-grid .learning-card-copy h3{min-height:0;margin-bottom:19px}
+.learning-grid .learning-card-copy p{font-size:16px;line-height:1.6}
+@media(min-width:901px) and (max-width:1100px){.hero-panel{gap:28px;padding:30px}.hero h1{font-size:59px}.hero-copy>.lead-card{padding:23px}.hero-copy>.lead-card h2{font-size:25px}}
+@media(max-width:900px){.hero-panel{grid-template-columns:minmax(0,1fr);padding:32px}.hero-image-space{display:none}.hero h1{font-size:64px}.hero .course-name{overflow-wrap:normal}.hero-copy>.lead-card{max-width:620px}.hero .title-end{font-size:1em}}
+@media(max-width:650px){
+  .hero-panel{padding:25px 20px 20px;border-radius:22px;gap:0}
+  .hero h1{font-size:clamp(40px,10.5vw,50px);line-height:1.03;letter-spacing:-.04em}
+  .hero .course-name{display:block}
+  .hero .title-end{font-size:1em;margin-top:.16em;gap:.15em}
+  .hero .ai-badge{font-size:.8em;padding:.1em .23em .12em .16em}
+  .hero-copy>.lead-card{margin-top:25px;padding:22px 17px;border-radius:15px}
+  .hero-copy>.lead-card h2{font-size:25px;letter-spacing:-.025em;line-height:1.1}
+  .hero-copy>.lead-card>p{font-size:15px;line-height:1.45}
+  .hero-copy .lead-form{margin-top:20px}
+  .hero-copy .form-fields{gap:17px}
+  .hero-copy input:not([type=checkbox]){font-size:16px;padding-inline:13px}
+  .hero-copy .consent{font-size:11px;line-height:1.45}
+  .lead-form>.button{margin-top:17px}
+  .alternative-stats{margin-top:0;margin-bottom:16px}
+  .trial-registration .form-fields{grid-template-columns:1fr}
+  .learning-photo{aspect-ratio:4/3}
+  .learning-card-copy{padding:25px 23px 28px}
+  .mobile-carousel .learning-grid .learning-card-copy h3{font-size:25px;line-height:1.15;margin-bottom:18px;min-height:0}
+  .mobile-carousel .learning-grid .learning-card-copy p{font-size:17px;line-height:1.55}
+}
+@media(max-width:360px){.hero-panel{padding-inline:17px}.hero h1{font-size:37px}.hero-copy>.lead-card{padding-inline:15px}.hero-copy>.lead-card h2{font-size:23px}}

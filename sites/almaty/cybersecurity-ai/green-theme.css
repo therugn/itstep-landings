@@ -1,0 +1,56 @@
+:root{
+  --green-gradient:linear-gradient(120deg,#B6FF48 0%,#009C6A 100%);
+}
+
+/* Keep the course name on one line, sized to its own column. */
+.hero-copy{container-type:inline-size}
+.hero h1{
+  font-size:clamp(20px,4.2vw,72px);
+  font-size:clamp(20px,9.6cqw,72px);
+  line-height:1.05;
+  letter-spacing:-.035em;
+}
+.hero .course-name{display:block;white-space:nowrap}
+.hero .title-end{
+  display:flex;
+  align-items:center;
+  font-size:1em;
+  line-height:1;
+  gap:.22em;
+  margin-top:.25em;
+  color:white;
+}
+.ai-badge{background:var(--green-gradient);color:var(--ink)}
+.ai-badge img{filter:brightness(0)}
+.hero .ai-badge{
+  font-size:1em;
+  line-height:.9;
+  gap:.12em;
+  padding:.1em .23em .12em .18em;
+  border-radius:.16em;
+  background:var(--green-gradient);
+  color:var(--ink);
+}
+.hero .ai-badge img{width:.7em;height:.7em;filter:brightness(0)}
+
+.hero-facts .lime,
+.certificate-tags>span:first-child,
+.comparison-table thead .course-value{
+  background:var(--green-gradient);
+  color:var(--ink);
+}
+.hero-facts .lime span{color:var(--ink)}
+
+.hero-copy .lead-form>.button,
+.trial-registration .lead-form>.button,
+.trial .button{
+  background:var(--green-gradient);
+  color:var(--ink);
+}
+.hero-copy .lead-form>.button:hover,
+.trial-registration .lead-form>.button:hover,
+.trial .button:hover{
+  background:var(--green-gradient);
+  color:var(--ink);
+  filter:brightness(1.04);
+}

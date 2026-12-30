@@ -20,6 +20,9 @@
 | `sites/tashkent/trial-lessons` | https://tashkent.stepacademy.uz/trial-lessons/ |
 | `sites/samarkand/trial-lessons` | https://samarkand.stepacademy.uz/trial-lessons/ |
 | `sites/tashkent/igra-za-chas` | https://tashkent.stepacademy.uz/igra-za-chas/ |
+| `sites/almaty/cybersecurity-ai` | https://almaty.it-step.kz/cybersecurity-ai/ |
+| `sites/tashkent/cybersecurity-ai` | https://tashkent.stepacademy.uz/cybersecurity-ai/ |
+| `sites/samarkand/cybersecurity-ai` | https://samarkand.stepacademy.uz/cybersecurity-ai/ |
 | `sites/astana/mka` | https://astana.it-step.kz/mka |
 | `sites/almaty/rpo-ai` | https://almaty.it-step.kz/rpo-ai |
 | `sites/almaty/mka` | https://almaty.it-step.kz/mka |
@@ -48,6 +51,7 @@
 - Никаких паролей, токенов и ключей в репозитории — он публичный. Секреты — в переменных окружения Coolify.
 - Персональные данные клиентов сюда не попадают.
 - Новый лендинг — новая папка `sites/<город>/<продукт>/` с `index.html`; город подключает владелец в Coolify.
+- **Город в заголовке первого экрана** (решение Ильи 25.11.2026): в H1 каждого лендинга - что это и в каком городе: «Курс программирования с использованием AI в Ташкенте». Проверка - `tests/city-headline.test.mjs`; старые страницы без города перечислены в нём, новые туда не добавлять.
 - **Лендинги закрыты от поисковиков** (решение Ильи 27.11.2026): в `<head>` каждой страницы, включая «Спасибо», — `<meta name="robots" content="noindex, nofollow">`, ровно один раз. Трафик на лендинги — только реклама. `robots.txt` с `Disallow` не ставить: робот не прочитает noindex, и уже попавшие в поиск страницы останутся там. На рекламу (Google Ads, Meta) noindex не влияет. Проверка — `tests/noindex.test.mjs`.
 - **Продлёнка, школа и колледж — без логотипа Astana Hub** (Антон, 02.11 и 11.12.2026): это не продукты Академии. В шапке `sites/<город>/after-school/` только логотип Академии ШАГ (в Узбекистане — IT STEP Academy). Проверка — `tests/after-school-brand.test.mjs`.
 - В `<head>` каждой страницы продукта сразу после `<meta charset>` — `<base href="/<продукт>/">` (например, `<base href="/mka/">`). Без него адрес без слэша (`/mka`) откроется без стилей и картинок. Пути к файлам — относительные (`assets/...`, `styles.css`).
@@ -114,3 +118,6 @@
 
 `sites/tashkent/igra-za-chas/` — макет Ринаты (21.12.2026): запись ребёнка 7–14 лет на детский мастер-класс МКА «Игра за час» 09.01.2027 (дизайн, программирование и ИИ; в плане филиала — «Моя первая игра за час»). Собран из `trial-lessons` Ташкента: новый первый экран (заголовок с городом, плашки возраста и даты, иллюстрация `hero-illustration.webp`) и фиолетово-оранжевая палитра, остальные блоки и подключение — как у пробного урока. Форма → `form.js` → `lead.js` (product: «МКА «Игра за час» 9 января», маска `phone.js`, проверка `validateLead`), «Спасибо» с Lead в пикселе Узбекистана, кнопка Telegram `@itstep_tg_manager`. Страница разовая: после 9 января — снять рекламу и оставить или убрать папку.
 
+## Кибербезопасность + AI (Алматы, Ташкент, Самарканд)
+
+`sites/{almaty,tashkent,samarkand}/cybersecurity-ai/` — макет Ринаты (30.12.2026). Две формы записи на пробный урок отправляют заявку в приёмщик через `form.js` → `lead.js` (product: «Кибербезопасность + AI», маска `phone.js`, проверка `validateLead`, поле-ловушка), после подтверждения — «Спасибо» с Lead в пикселе (Алматы — Meta и TikTok Казахстана, Ташкент — Meta Узбекистана, Самарканд — свой). `app.js` — только аккордеоны и список технологий. Алматы — «Академия ШАГ», кнопка WhatsApp 77059921014; Ташкент — IT STEP Academy, кнопка Telegram `@itstep_tg_manager`; Самарканд — IT STEP Academy, без кнопки мессенджера. Правка текста — во всех трёх копиях.
